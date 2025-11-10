@@ -1,0 +1,343 @@
+/* ESTILOS GENERALES */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/* NAVEGAIÓN */
+
+.navbar {
+    background-color: #1e3a8a;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #60a5fa;    
+}
+
+/* BANNER PRINCIPAL - HERO */
+
+.hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+   .hero p {
+    font-size: 1.2rem;
+    color: #f8fafc; 
+    font-weight: 500; 
+    opacity: 1; 
+}
+
+}
+
+.credits-section {
+    padding: 3rem 0;
+}
+
+.credits-section h3 {
+    font-size: 2rem;
+    color:#1e3a8a;
+    margin-bottom: 2rem;
+}
+.credits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.credit-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.credit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.icon {
+    font-size: 2rem;
+    color: #1e3a8a;
+}
+.card-header h4 {
+    font-size: 1.3rem;
+    color: #1e3a8a;
+}
+
+.details {
+    margin-bottom: 1.5rem;
+    
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+.label { 
+ .label {
+    color: #1f2937;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+}
+
+.value {
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.highlight {
+    color: #10b981;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+.footer {
+  background-color: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+/* FORMULARIO DE SOLICITUD */
+.formulario {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column; /* Hace que los campos se apilen verticalmente */
+    gap: 1rem; /* Espacio entre campos */
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.formulario h3 {
+    color: #1e3a8a;
+    margin-top: 1rem;
+}
+
+.formulario label {
+    font-weight: 600;
+    color: #333;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.formulario textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.botones {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.btn-secondary {
+    background-color: #6b7280;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #4b5563;
+}
+/* ================================
+   ESTILOS DEL SIMULADOR DE CRÉDITOS
+=================================== */
+
+.simulador {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.1);
+    margin-bottom: 3rem;
+}
+
+/* Formulario de filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filtros input[type="text"],
+.filtros select {
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+/* Botón Buscar */
+.filtros .btn-primary {
+    width: auto;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+}
+
+/* Resultados */
+.credits-section h3 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 1.5rem;
+}
+
+/* Tarjetas de resultados del simulador */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 4px solid #3b82f6;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.15);
+}
+
+.card h4 {
+    color: #1e3a8a;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+ .card p {
+    color: #1f2937; 
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+}
+
+/* Reutiliza tu botón principal */
+.card .btn-primary {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Mensaje de "no resultados" */
+.credits-grid p {
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .filtros {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filtros input,
+    .filtros select {
+        width: 90%;
+    }
+
+    .filtros .btn-primary {
+        width: 90%;
+    }
+}

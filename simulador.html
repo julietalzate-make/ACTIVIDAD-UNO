@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Créditos - CreditSmart</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="navbar">
+    <div class="container">
+      <h1 class="logo">💳 CreditSmart</h1>
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="simulador.html" class="active">Simulador</a></li>
+        <li><a href="solicitud-credito.html">Solicitar crédito</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="container">
+      <h2>Simula tu crédito</h2>
+      <p>Filtra las opciones que mejor se adapten a tus necesidades</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+
+    <!-- Formulario de búsqueda -->
+    <section class="simulador">
+      <form class="filtros" id="simulador-form">
+        <input type="text" id="nombreCredito" placeholder="Buscar crédito por nombre">
+        <select id="rangoMonto">
+          <option value="todos">Todos los montos</option>
+          <option value="1-10">$1M - $10M</option>
+          <option value="10-50">$10M - $50M</option>
+          <option value="50+">Más de $50M</option>
+        </select>
+        <button class="btn-primary" type="button" onclick="buscarCreditos()">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Resultados -->
+    <section class="credits-section">
+      <h3>Resultados disponibles</h3>
+      <div class="credits-grid" id="creditsGrid">
+        <!-- Las tarjetas de crédito se generarán dinámicamente con JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 CreditSmart - FinTech Solutions S.A.S</p>
+    </div>
+  </footer>
+
+  <!-- Script para simular resultados -->
+  <script>
+    const creditos = [
+      { nombre: "Crédito Personal Básico", monto: 5, descripcion: "Hasta $10M, plazo 12 meses" },
+      { nombre: "Crédito Empresarial Plus", monto: 20, descripcion: "Hasta $50M, plazo 24 meses" },
+      { nombre: "Crédito Premium", monto: 60, descripcion: "Más de $50M, plazo 36 meses" },
+      { nombre: "Crédito Express", monto: 8, descripcion: "Hasta $10M, aprobación rápida" },
+      { nombre: "Crédito PyME", monto: 15, descripcion: "Para pequeñas y medianas empresas" }
+    ];
+
+    function buscarCreditos() {
+      const nombre = document.getElementById("nombreCredito").value.toLowerCase();
+      const rango = document.getElementById("rangoMonto").value;
+      const grid = document.getElementById("creditsGrid");
+      grid.innerHTML = "";
+
+      const filtrados = creditos.filter(credito => {
+        let coincideNombre = credito.nombre.toLowerCase().includes(nombre);
+        let coincideMonto = true;
+
+        if (rango === "1-10") coincideMonto = credito.monto <= 10;
+        else if (rango === "10-50") coincideMonto = credito.monto > 10 && credito.monto <= 50;
+        else if (rango === "50+") coincideMonto = credito.monto > 50;
+
+        return coincideNombre && coincideMonto;
+      });
+
+      if(filtrados.length === 0){
+        grid.innerHTML = "<p>No se encontraron créditos que coincidan.</p>";
+        return;
+      }
+
+      filtrados.forEach(credito => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h4>${credito.nombre}</h4>
+          <p>${credito.descripcion}</p>
+          <button class="btn-primary">Solicitar</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
